@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] | Gradebook</title>
+    <link rel="stylesheet" href="~/site.css" asp-append-version="true" />
+</head>
+<body>
+    @* Use the same layout and show navigation for the current role. *@
+    <header class="site-header">
+        <div class="site-header-inner">
+            <a class="brand" asp-page="/Index"><span class="brand-icon" aria-hidden="true">G</span> Gradebook</a>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <nav aria-label="Main navigation">
+                    @if (User.IsInRole(ResultStore.TeacherRole))
+                    {
+                        <a asp-page="/Teacher/Marks">Marks</a>
+                        <a asp-page="/Teacher/Records">Academic records</a>
+                    }
+                    else
+                    {
+                        <a asp-page="/Student/Results">My results</a>
+                    }
+                </nav>
+                <form class="session" method="post" asp-page="/SignIn" asp-page-handler="SignOut">
+                    <span>@User.Identity.Name</span>
+                    <button type="submit" class="button quiet">Sign out</button>
+                </form>
+            }
+        </div>
+    </header>
+    <main class="page">
+        @RenderBody()
+    </main>
+    <footer class="site-footer">Student Grade and Result Management System</footer>
+</body>
+</html>

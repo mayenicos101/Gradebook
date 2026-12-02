@@ -1,0 +1,10 @@
+@page
+@{
+    ViewData["Title"] = "Try again";
+}
+@* Show a general error message without exposing server details. *@
+<section class="panel message">
+    <h1>Something went wrong</h1>
+    <p>The request could not be completed. Try again in a moment.</p>
+    <a class="button primary" asp-page="/Index">Go to your dashboard</a>
+</section>

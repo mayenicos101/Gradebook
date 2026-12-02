@@ -1,0 +1,11 @@
+@page
+@{
+    ViewData["Title"] = "Access denied";
+    Response.StatusCode = 403;
+}
+@* Let users return to a page their role can open. *@
+<section class="panel message">
+    <h1>Access denied</h1>
+    <p>Your account cannot open this page.</p>
+    <a class="button primary" asp-page="/Index">Go to your dashboard</a>
+</section>

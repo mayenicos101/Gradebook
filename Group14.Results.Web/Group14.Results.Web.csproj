@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Group14.Results.Core/Group14.Results.Core.csproj" />
+    <PackageReference Include="Npgsql" Version="10.0.4" />
+    <EmbeddedResource Include="Data/Schema.sql" />
+    <EmbeddedResource Include="Data/Curriculum.sql" />
+  </ItemGroup>
+</Project>

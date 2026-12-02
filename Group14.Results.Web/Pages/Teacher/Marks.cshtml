@@ -1,0 +1,121 @@
+@page
+@model Group14.Results.Web.Pages.Teacher.MarksModel
+@{
+    ViewData["Title"] = "Manage marks";
+}
+<div class="page-heading">
+    <div>
+        <h1>Manage marks</h1>
+        <p>Choose a semester and student to enter marks for the semester’s courses.</p>
+    </div>
+    <a class="button secondary" asp-page="/Teacher/Records">Academic records</a>
+</div>
+@* Select the semester and student before showing mark fields. *@
+<section class="panel panel-padding">
+    <h2>Find courses</h2>
+    @if (Model.SemesterChoices.Count == 0)
+    {
+        <p>Add a semester in <a asp-page="/Teacher/Records">Academic records</a> to start entering marks.</p>
+    }
+    else
+    {
+        <form method="get" class="form-row filters">
+            <div class="field">
+                <label asp-for="TermId">Semester</label>
+                <select asp-for="TermId" asp-items="Model.SemesterChoices" required><option value="">Select a semester</option></select>
+            </div>
+            <div class="field">
+                <label asp-for="StudentId">Student</label>
+                <select asp-for="StudentId" asp-items="Model.Students"><option value="">Select a student</option></select>
+            </div>
+            <button class="button secondary" type="submit">View courses</button>
+        </form>
+    }
+</section>
+@if (Model.Notice is not null)
+{
+    <p class="success" role="status">@Model.Notice</p>
+}
+<div asp-validation-summary="ModelOnly" class="errors" role="alert"></div>
+@if (Model.SelectedSemester is not null)
+{
+    <section class="panel panel-padding">
+        <h2>@Model.SelectedSemester.Label courses</h2>
+        @if (Model.Offerings.Count == 0)
+        {
+            <p>Assign courses to this semester in <a asp-page="/Teacher/Records" asp-fragment="offerings">Academic records</a>.</p>
+        }
+        else
+        {
+            @if (Model.Students.Count == 0)
+            {
+                <p>Add a student in <a asp-page="/Teacher/Records" asp-fragment="students">Academic records</a> to enter marks.</p>
+            }
+            else if (!Model.CanEdit)
+            {
+                <p>Select a student above to enter marks.</p>
+            }
+            else
+            {
+                <p>Enter both marks for each course you want to save. Leave both fields blank to skip a course.</p>
+            }
+            @* Post all visible course rows through the same form. *@
+            <form method="post" class="field-stack">
+                @if (Model.CanEdit)
+                {
+                    <input asp-for="StudentId" type="hidden" id="recordStudentId" />
+                    <input asp-for="TermId" type="hidden" id="recordTermId" />
+                }
+                <div class="table-wrap">
+                    <table class="marks-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Course</th>
+                                <th scope="col">Weight</th>
+                                @if (Model.CanEdit)
+                                {
+                                    <th scope="col">CA / 35</th>
+                                    <th scope="col">Exam / 65</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var offering in Model.Offerings)
+                        {
+                            <tr>
+                                <th scope="row">@offering.Name <span class="course-code">@offering.Code</span></th>
+                                <td>@offering.Weight</td>
+                                @if (Model.CanEdit)
+                                {
+                                    <td>
+                                        <input asp-for="Inputs[offering.Id].OriginalCa" type="hidden" />
+                                        <input asp-for="Inputs[offering.Id].Ca" type="number" min="0" max="35" step="0.01"
+                                               aria-label="CA mark for @offering.Code" />
+                                        <span asp-validation-for="Inputs[offering.Id].Ca" class="errors mark-error"></span>
+                                    </td>
+                                    <td>
+                                        <input asp-for="Inputs[offering.Id].OriginalExam" type="hidden" />
+                                        <input asp-for="Inputs[offering.Id].Exam" type="number" min="0" max="65" step="0.01"
+                                               aria-label="Exam mark for @offering.Code" />
+                                        <span asp-validation-for="Inputs[offering.Id].Exam" class="errors mark-error"></span>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+                @if (Model.CanEdit)
+                {
+                    <div class="actions"><button class="button primary" type="submit">Save marks</button></div>
+                }
+            </form>
+        }
+    </section>
+}
+@* Show the selected student's recorded results below the form. *@
+@if (Model.Summary is not null)
+{
+    <div class="section-heading"><h2>@Model.Summary.Student.FullName</h2><p>@Model.Summary.Student.MatricNumber</p></div>
+    <partial name="_ResultSummary" model="Model.Summary" />
+}

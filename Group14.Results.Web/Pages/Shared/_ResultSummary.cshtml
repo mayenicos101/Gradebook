@@ -1,0 +1,46 @@
+@model ResultSummary
+@* Display semester and cumulative GPAs separately. *@
+<div class="gpa-grid">
+    <section class="gpa gpa-term">
+        <p>Term GPA</p>
+        <strong>@(Model.TermGpa?.ToString("0.00") ?? "—")</strong>
+        @if (Model.Term is not null)
+        {
+            <span>@Model.Term.Label</span>
+        }
+    </section>
+    <section class="gpa">
+        <p>Cumulative GPA</p>
+        <strong>@(Model.CumulativeGpa?.ToString("0.00") ?? "—")</strong>
+        <span>All recorded terms</span>
+    </section>
+</div>
+<section class="panel results-panel">
+    <div class="panel-heading"><h2>Course results</h2></div>
+    @if (Model.Results.Count == 0)
+    {
+        <p class="empty">There are no recorded marks for this term.</p>
+    }
+    else
+    {
+        @* List recorded courses and their calculated grades. *@
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Course</th><th scope="col">Score / 100</th><th scope="col">Grade</th><th scope="col">Weight</th><th scope="col">Grade point</th></tr></thead>
+                <tbody>
+                @foreach (var result in Model.Results)
+                {
+                    var grade = result.Grade;
+                    <tr>
+                        <th scope="row">@result.CourseName <span class="course-code">@result.Code</span></th>
+                        <td>@grade.Total.ToString("0.##")</td>
+                        <td><span class="grade">@grade.Letter</span></td>
+                        <td>@result.Weight</td>
+                        <td>@grade.GradePoint</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

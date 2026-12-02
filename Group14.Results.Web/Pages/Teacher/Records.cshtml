@@ -1,0 +1,181 @@
+@page
+@model Group14.Results.Web.Pages.Teacher.RecordsModel
+@{
+    ViewData["Title"] = "Academic records";
+}
+<div class="page-heading">
+    <div>
+        <h1>Academic records</h1>
+        <p>Set up students, courses, and terms before entering marks.</p>
+    </div>
+    <a class="button secondary" asp-page="/Teacher/Marks">Manage marks</a>
+</div>
+<nav class="jump-links" aria-label="Record sections">
+    <a href="#students">Students</a><a href="#courses">Courses</a><a href="#terms">Terms</a><a href="#offerings">Course offerings</a>
+</nav>
+@if (Model.Notice is not null) { <p class="success" role="status">@Model.Notice</p> }
+<div asp-validation-summary="ModelOnly" class="errors" role="alert"></div>
+
+@* Create student accounts or edit academic records. *@
+<section id="students" class="panel panel-padding">
+    <h2>Students</h2>
+    <form method="post" asp-page-handler="Student" class="field-stack">
+        <input asp-for="StudentInput.Id" type="hidden" />
+        <div class="form-row record-fields">
+            <div class="field">
+                <label asp-for="StudentInput.FullName"></label>
+                <input asp-for="StudentInput.FullName" required />
+                <span asp-validation-for="StudentInput.FullName" class="errors"></span>
+            </div>
+            <div class="field">
+                <label asp-for="StudentInput.MatricNumber"></label>
+                <input asp-for="StudentInput.MatricNumber" required />
+                <span asp-validation-for="StudentInput.MatricNumber" class="errors"></span>
+            </div>
+            @if (Model.StudentInput.Id is null)
+            {
+                <div class="field">
+                    <label asp-for="StudentInput.Username"></label>
+                    <input asp-for="StudentInput.Username" autocomplete="off" required />
+                    <span asp-validation-for="StudentInput.Username" class="errors"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="StudentInput.Password"></label>
+                    <input asp-for="StudentInput.Password" autocomplete="new-password" minlength="12" required />
+                    <span asp-validation-for="StudentInput.Password" class="errors"></span>
+                </div>
+            }
+        </div>
+        <div class="actions">
+            <button type="submit" class="button primary">@(Model.StudentInput.Id is null ? "Add student" : "Save student")</button>
+            @if (Model.StudentInput.Id is not null) { <a asp-page="/Teacher/Records" asp-fragment="students">Cancel</a> }
+        </div>
+    </form>
+    @if (Model.Students.Count > 0)
+    {
+        <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Full name</th><th scope="col">Matriculation number</th><th scope="col">Username</th><th scope="col">Action</th></tr></thead>
+            <tbody>
+            @foreach (var student in Model.Students)
+            {
+                <tr><th scope="row">@student.FullName</th><td>@student.MatricNumber</td><td>@student.Username</td>
+                    <td><a asp-route-studentId="@student.Id" asp-fragment="students" aria-label="Edit @student.FullName">Edit</a></td></tr>
+            }
+            </tbody>
+        </table></div>
+    }
+</section>
+
+<div class="two-columns">
+    @* Maintain the course catalog. *@
+    <section id="courses" class="panel panel-padding">
+        <h2>Courses</h2>
+        <form method="post" asp-page-handler="Course" class="field-stack">
+            <input asp-for="CourseInput.Id" type="hidden" />
+            <div class="form-row record-fields">
+                <div class="field">
+                    <label asp-for="CourseInput.Code"></label>
+                    <input asp-for="CourseInput.Code" required />
+                    <span asp-validation-for="CourseInput.Code" class="errors"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="CourseInput.Name"></label>
+                    <input asp-for="CourseInput.Name" required />
+                    <span asp-validation-for="CourseInput.Name" class="errors"></span>
+                </div>
+            </div>
+            <div class="actions">
+                <button type="submit" class="button primary">@(Model.CourseInput.Id is null ? "Add course" : "Save course")</button>
+                @if (Model.CourseInput.Id is not null) { <a asp-page="/Teacher/Records" asp-fragment="courses">Cancel</a> }
+            </div>
+        </form>
+        @if (Model.Courses.Count > 0)
+        {
+            <ul class="records-list">
+            @foreach (var course in Model.Courses)
+            {
+                <li><span><strong>@course.Code</strong> @course.Name</span>
+                    <a asp-route-courseId="@course.Id" asp-fragment="courses" aria-label="Edit @course.Code">Edit</a></li>
+            }
+            </ul>
+        }
+    </section>
+    @* Maintain the semesters available for course offerings. *@
+    <section id="terms" class="panel panel-padding">
+        <h2>Terms</h2>
+        <form method="post" asp-page-handler="Term" class="field-stack">
+            <input asp-for="TermInput.Id" type="hidden" />
+            <div class="form-row record-fields">
+                <div class="field">
+                    <label asp-for="TermInput.StartYear"></label>
+                    <input asp-for="TermInput.StartYear" type="number" min="1900" max="9998" placeholder="2026" required />
+                    <span asp-validation-for="TermInput.StartYear" class="errors"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="TermInput.Name"></label>
+                    <input asp-for="TermInput.Name" placeholder="First term" required />
+                    <span asp-validation-for="TermInput.Name" class="errors"></span>
+                </div>
+            </div>
+            <div class="actions">
+                <button type="submit" class="button primary">@(Model.TermInput.Id is null ? "Add term" : "Save term")</button>
+                @if (Model.TermInput.Id is not null) { <a asp-page="/Teacher/Records" asp-fragment="terms">Cancel</a> }
+            </div>
+        </form>
+        @if (Model.Terms.Count > 0)
+        {
+            <ul class="records-list">
+            @foreach (var term in Model.Terms)
+            {
+                <li><span>@term.Label</span><a asp-route-termId="@term.Id" asp-fragment="terms" aria-label="Edit @term.Label">Edit</a></li>
+            }
+            </ul>
+        }
+    </section>
+</div>
+
+@* Set the credit weight of a course in its assigned semester. *@
+<section id="offerings" class="panel panel-padding">
+    <h2>Course offerings</h2>
+    @if (Model.Courses.Count == 0 || Model.Terms.Count == 0)
+    {
+        <p>Add a course and a term to set a course weight.</p>
+    }
+    else
+    {
+        <form method="post" asp-page-handler="Offering" class="field-stack">
+            <div class="form-row record-fields">
+                <div class="field">
+                    <label asp-for="OfferingInput.TermId"></label>
+                    <select asp-for="OfferingInput.TermId" asp-items="Model.TermChoices" required><option value="">Select a term</option></select>
+                    <span asp-validation-for="OfferingInput.TermId" class="errors"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="OfferingInput.CourseId"></label>
+                    <select asp-for="OfferingInput.CourseId" asp-items="Model.CourseChoices" required><option value="">Select a course</option></select>
+                    <span asp-validation-for="OfferingInput.CourseId" class="errors"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="OfferingInput.Weight"></label>
+                    <select asp-for="OfferingInput.Weight" required><option value="">Select a weight</option><option>1</option><option>2</option><option>3</option></select>
+                    <span asp-validation-for="OfferingInput.Weight" class="errors"></span>
+                </div>
+            </div>
+            <div class="actions"><button type="submit" class="button primary">Save course offering</button></div>
+        </form>
+    }
+    @if (Model.Offerings.Count > 0)
+    {
+        <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Course</th><th scope="col">Academic term</th><th scope="col">Weight</th><th scope="col">Action</th></tr></thead>
+            <tbody>
+            @foreach (var offering in Model.Offerings)
+            {
+                <tr><th scope="row">@offering.Code <span class="course-code">@offering.Name</span></th>
+                    <td>@Model.TermLabels.GetValueOrDefault(offering.TermId)</td><td>@offering.Weight</td>
+                    <td><a asp-route-offeringId="@offering.Id" asp-fragment="offerings" aria-label="Edit @offering.Code offering">Edit</a></td></tr>
+            }
+            </tbody>
+        </table></div>
+    }
+</section>

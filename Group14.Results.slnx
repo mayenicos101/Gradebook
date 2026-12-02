@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Group14.Results.Core/Group14.Results.Core.csproj" />
+  <Project Path="Group14.Results.Web/Group14.Results.Web.csproj" />
+  <Project Path="Group14.Results.Checks/Group14.Results.Checks.csproj" />
+</Solution>

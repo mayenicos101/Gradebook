@@ -1,0 +1,22 @@
+@page
+@model Group14.Results.Web.Pages.Student.ResultsModel
+@{
+    ViewData["Title"] = "My results";
+}
+@* Select a semester for the signed-in student's results. *@
+<div class="page-heading">
+    <div>
+        <h1>My results</h1>
+        <p>@Model.Summary.Student.FullName <span aria-hidden="true">·</span> @Model.Summary.Student.MatricNumber</p>
+    </div>
+    @if (Model.Terms.Count > 0)
+    {
+        <form method="get" class="term-filter">
+            <label for="termId">Academic term</label>
+            <select id="termId" name="termId" asp-items="Model.Terms"></select>
+            <button class="button secondary" type="submit">View term</button>
+        </form>
+    }
+</div>
+@* Reuse the result summary shown to teachers. *@
+<partial name="_ResultSummary" model="Model.Summary" />

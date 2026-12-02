@@ -1,0 +1,26 @@
+@page
+@model SignInModel
+@{
+    ViewData["Title"] = "Sign in";
+}
+<section class="login">
+    <div class="login-intro">
+        <p class="section-label">Group 14</p>
+        <h1>Student results</h1>
+        <p>Teachers enter course marks. Students view their grades and GPA.</p>
+    </div>
+    <div class="panel login-panel">
+        <h2>Sign in</h2>
+        @* Submit credentials to the shared teacher and student sign-in page. *@
+        <form method="post" class="field-stack">
+            <div asp-validation-summary="ModelOnly" class="errors" role="alert"></div>
+            <label asp-for="Input.Username"></label>
+            <input asp-for="Input.Username" autocomplete="username" required />
+            <span asp-validation-for="Input.Username" class="errors"></span>
+            <label asp-for="Input.Password"></label>
+            <input asp-for="Input.Password" autocomplete="current-password" required />
+            <span asp-validation-for="Input.Password" class="errors"></span>
+            <button class="button primary" type="submit">Sign in</button>
+        </form>
+    </div>
+</section>

@@ -1,0 +1,185 @@
+/* Use a shared color palette and typography across the app. */
+:root {
+    color-scheme: light;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    color: #142b35;
+    background: #f2f6f6;
+    --ink: #142b35;
+    --muted: #516674;
+    --accent: #0d675d;
+    --accent-dark: #094e47;
+    --line: #d9e4e6;
+    --white: #ffffff;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-size: 1rem; line-height: 1.55; }
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:hover { color: var(--accent-dark); }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(2.1rem, 5vw, 3.35rem); line-height: 1.08; letter-spacing: -0.05em; }
+h2 { font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.025em; }
+p { color: var(--muted); }
+
+:focus-visible {
+    outline: 3px solid #1f967f;
+    outline-offset: 3px;
+}
+
+.site-header { background: var(--white); border-bottom: 1px solid var(--line); }
+.site-header-inner {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    width: min(100% - 3rem, 72rem);
+    margin: auto;
+    min-height: 4.5rem;
+}
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--ink);
+    font-weight: 750;
+    font-size: 1.15rem;
+    text-decoration: none;
+}
+.brand-icon {
+    display: grid;
+    place-items: center;
+    width: 2.05rem;
+    height: 2.05rem;
+    background: #d7eee7;
+    border-radius: 0.65rem;
+    color: var(--accent-dark);
+}
+.site-header nav, .session { display: flex; gap: 1rem; align-items: center; }
+.site-header nav a { color: var(--ink); text-decoration: none; font-weight: 600; }
+.site-header nav a:hover { text-decoration: underline; }
+.session { margin-left: auto; color: var(--muted); }
+.page { width: min(100% - 3rem, 72rem); min-height: 70vh; margin: auto; padding: 3.6rem 0 2.5rem; }
+.site-footer { width: min(100% - 3rem, 72rem); margin: auto; padding: 1.15rem 0 1.8rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+.page-heading { display: flex; justify-content: space-between; align-items: end; gap: 1.25rem; margin-bottom: 1.65rem; }
+.page-heading p, .section-heading p { margin-top: 0.55rem; }
+.section-heading { margin: 2.35rem 0 1rem; }
+
+.login { display: grid; grid-template-columns: 1.17fr 1fr; min-height: 26rem; max-width: 60rem; margin: 2.5rem auto; }
+.login-intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: clamp(2rem, 5vw, 4.1rem);
+    color: var(--white);
+    background: radial-gradient(at 100% 100%, #236e63 0%, transparent 55%), #153d45;
+    border-radius: 1rem 0 0 1rem;
+}
+.login-intro p { color: #d8eeea; }
+.login-intro h1 { font-size: clamp(2.4rem, 6vw, 4.6rem); margin: 0.85rem 0 1rem; }
+.section-label { font-size: 0.9rem; font-weight: 650; }
+.panel { border: 1px solid var(--line); border-radius: 0.9rem; background: var(--white); min-width: 0; }
+.login-panel { display: grid; align-content: center; gap: 1.4rem; padding: clamp(1.75rem, 4vw, 3.5rem); border-radius: 0 1rem 1rem 0; }
+.login-panel h2 { font-size: 1.65rem; }
+.panel-padding { padding: 1.4rem; margin-bottom: 1.15rem; }
+.panel-padding > h2 { margin-bottom: 1.05rem; }
+.field-stack, .field { display: grid; gap: 0.45rem; min-width: 0; }
+.field-stack { gap: 0.65rem; }
+.login-panel button { margin-top: 0.4rem; }
+
+button, input, select { font: inherit; }
+label { font-size: 0.9rem; font-weight: 650; }
+input:not([type="hidden"]), select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.52rem 0.74rem;
+    color: var(--ink);
+    background-color: var(--white);
+    border: 1px solid #9bb0b3;
+    border-radius: 0.55rem;
+}
+select {
+    appearance: none;
+    padding-right: 2rem;
+    background-image: url("data:image/svg+xml,%3Csvg width='14' height='8' viewBox='0 0 14 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23516674' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.72rem center;
+}
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.95rem;
+    border: 1px solid transparent;
+    border-radius: 0.55rem;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.25;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.primary { background: var(--accent); color: var(--white); }
+.primary:hover { background: var(--accent-dark); color: var(--white); }
+.secondary { border-color: #bdcecf; color: var(--accent-dark); background: var(--white); }
+.secondary:hover, .quiet:hover { background: #e8f4ef; }
+.quiet { color: var(--ink); background: transparent; min-height: 2.3rem; }
+/* Lay out the semester filters and academic record forms. */
+.form-row { display: grid; align-items: end; gap: 0.85rem; }
+.filters { grid-template-columns: 1fr 1.2fr auto; }
+.record-fields { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+.actions { display: flex; align-items: center; gap: 0.85rem; padding-top: 0.25rem; }
+.term-filter { display: grid; align-items: end; grid-template-columns: minmax(11rem, 1fr) auto; gap: 0.35rem 0.65rem; }
+.term-filter label { grid-column: 1 / -1; }
+.two-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
+.jump-links { display: flex; flex-wrap: wrap; gap: 0.65rem 1rem; margin-bottom: 1.15rem; }
+.jump-links a { color: var(--ink); font-weight: 650; }
+[id] { scroll-margin-top: 1rem; }
+
+.validation-summary-valid, .field-validation-valid { display: none; }
+.errors { color: #9c231d; font-size: 0.9rem; }
+.errors ul { margin: 0 0 0.8rem; padding-left: 1.3rem; }
+.input-validation-error { border-color: #a33130 !important; }
+.success { padding: 0.6rem 0.8rem; margin-bottom: 0.7rem; background: #ddf1e9; color: #144a3d; border-radius: 0.45rem; }
+.message { max-width: 35rem; padding: 1.8rem; }
+.message p { margin: 0.8rem 0 1rem; }
+
+.gpa-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; margin-bottom: 1.2rem; }
+.gpa { display: grid; align-content: start; gap: 0.42rem; border: 1px solid var(--line); border-radius: 0.85rem; background: var(--white); padding: 1.2rem 1.4rem; }
+.gpa-term { background: #153d45; border-color: #153d45; color: #fff; }
+.gpa-term p, .gpa-term span { color: #d8eeea; }
+.gpa p { font-weight: 700; }
+.gpa strong { font-size: 2.6rem; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.gpa span { font-size: 0.9rem; }
+.panel-heading { padding: 1.15rem 1.4rem; }
+.table-wrap { overflow-x: auto; }
+.panel-padding .table-wrap, .records-list { margin-top: 1.05rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.85rem; border-top: 1px solid var(--line); white-space: nowrap; }
+.results-panel th:first-child { padding-left: 1.4rem; }
+thead th { font-size: 0.88rem; background: #f5f8f8; color: var(--muted); }
+tbody th { font-weight: 650; }
+.course-code { display: inline-block; margin-left: 0.2rem; color: var(--muted); font-size: 0.88rem; font-weight: 500; }
+/* Leave room for numeric inputs and validation messages in each course row. */
+.marks-table th, .marks-table td { vertical-align: top; }
+.marks-table td input[type="number"] { min-width: 5rem; max-width: 8rem; }
+.mark-error.field-validation-error { display: block; max-width: 12rem; white-space: normal; margin-top: 0.25rem; }
+.grade { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 0.45rem; color: #0e594b; background: #ddf1e9; font-weight: 750; }
+.empty { padding: 0 1.4rem 1.25rem; }
+.records-list { margin-bottom: 0; padding: 0; list-style: none; }
+.records-list li { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); padding: 0.65rem 0; }
+
+/* Stack the filters and panels on narrower screens. */
+@media (max-width: 46rem) {
+    .page, .site-footer, .site-header-inner { width: calc(100% - 2rem); }
+    .site-header-inner { gap: 0.5rem 1rem; flex-wrap: wrap; padding: 0.65rem 0; }
+    .site-header nav { order: 3; width: 100%; }
+    .session span { display: none; }
+    .page { padding-top: 2rem; }
+    .page-heading { align-items: flex-start; flex-direction: column; }
+    .login, .two-columns, .filters { grid-template-columns: 1fr; }
+    .login { min-height: auto; margin: 0 auto; }
+    .login-intro { border-radius: 0.9rem 0.9rem 0 0; }
+    .login-panel { border-radius: 0 0 0.9rem 0.9rem; }
+    .two-columns { gap: 0; }
+}
